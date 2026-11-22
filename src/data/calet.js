@@ -18,7 +18,7 @@ const common = {
   hero: shot('fachada', 1800, 808),
   details: [35.5, 70.5, 93], // posición de cada detalle sobre el ancho del logo (%)
   manual: 'manual/Calet-Manual-de-marca.pdf',
-  manualPages: 41,
+  manualPages: 53,
   logoFinal: logoVerde,
 }
 
@@ -78,7 +78,9 @@ const es = {
     ],
   },
   versions: ['Positivo', 'Negativo', 'Vertical', 'Avatar'],
-  avatarNote: 'En redes, el logo completo dentro de un círculo.',
+  avatarNote: 'Desde 80 px, el logo completo dentro de un círculo.',
+  monograma: 'Cuando no cabe entero: por debajo de 80 px el logo se reduce al monograma «Ca», en avatar, app y favicon. No se redibuja.',
+  combinaciones: 'Qué va sobre qué: contraste medido con la fórmula WCAG. Crema y arena nunca se usan juntos para texto.',
   proteccion: 'Área de protección: alrededor del logo queda libre la mitad de la altura de la «a».',
   colors: [
     { name: 'Verde bosque', role: 'Principal · logo, titulares y bloques', hex: '#224826', rgb: '34, 72, 38', share: 45 },
@@ -99,10 +101,10 @@ const es = {
     pair: [fredoka(), abeezee],
     why: 'Fredoka repite los terminales redondeados del logo; ABeeZee se lee bien en pequeño, en fichas y mensajes.',
     hierarchy: [
-      { label: 'Titular · Fredoka', text: 'Tu primera planta', cls: 'h1' },
-      { label: 'Subtítulo · Fredoka', text: 'Te acompaño por WhatsApp', cls: 'h2' },
-      { label: 'Texto · ABeeZee', text: 'Cuéntame cómo la ves y te digo qué hacer con cada hoja.', cls: 'p' },
-      { label: 'Pie · ABeeZee', text: 'Ruzafa · Valencia', cls: 'small' },
+      { label: 'Titular · Fredoka · 64 pt', text: 'Tu primera planta', cls: 'h1' },
+      { label: 'Subtítulo · Fredoka · 32 pt', text: 'Te acompañamos por WhatsApp', cls: 'h2' },
+      { label: 'Texto · ABeeZee · 20 pt', text: 'Cuéntanos cómo va y te decimos qué hacer con cada hoja.', cls: 'p' },
+      { label: 'Pie y datos · ABeeZee · 14 pt', text: 'Ruzafa · Valencia', cls: 'small' },
     ],
   },
   sistema: [
@@ -123,7 +125,7 @@ const es = {
     { type: 'row', items: [shot('tarjeta', 1800, 1005, 'Tarjeta de visita en kraft, con el patrón en el reverso.'), shot('cartel', 1800, 1005, 'Cartel de planta pinchado en la maceta.')] },
     { type: 'row', items: [shot('bolsa-01', 1800, 1344, 'Bolsa de papel kraft con el patrón de hojas.'), shot('caja', 1393, 768, 'Caja de envío con la planta y su ficha de cuidados.')] },
   ],
-  manualText: 'Recoge estrategia, logotipo, color, tipografía, sistema gráfico y aplicaciones.',
+  manualText: 'Recoge estrategia, logotipo, color, tipografía, sistema gráfico, sistema de diseño y aplicaciones.',
   verManual: 'Ver el manual completo',
   descargar: 'Descargar PDF',
   paginas: 'págs.',
@@ -171,7 +173,9 @@ const en = {
     ],
   },
   versions: ['Positive', 'Negative', 'Vertical', 'Avatar'],
-  avatarNote: 'On social media, the full logo inside a circle.',
+  avatarNote: 'From 80 px, the full logo inside a circle.',
+  monograma: 'When it doesn’t fit: below 80 px the logo becomes the “Ca” monogram, for avatar, app and favicon. It is never redrawn.',
+  combinaciones: 'What goes on what: contrast measured with the WCAG formula. Cream and sand are never paired for text.',
   proteccion: 'Clear space: half the height of the “a” stays free around the logo.',
   colors: [
     { name: 'Forest green', role: 'Main · logo, headlines and blocks', hex: '#224826', rgb: '34, 72, 38', share: 45 },
@@ -192,10 +196,10 @@ const en = {
     pair: [fredoka(), abeezee],
     why: 'Fredoka echoes the rounded terminals of the logo; ABeeZee reads well at small sizes, on care cards and in messages.',
     hierarchy: [
-      { label: 'Headline · Fredoka', text: 'Your first plant', cls: 'h1' },
-      { label: 'Subheading · Fredoka', text: 'I’m with you on WhatsApp', cls: 'h2' },
-      { label: 'Text · ABeeZee', text: 'Tell me how it looks and I’ll tell you what to do with each leaf.', cls: 'p' },
-      { label: 'Caption · ABeeZee', text: 'Ruzafa · Valencia', cls: 'small' },
+      { label: 'Headline · Fredoka · 64 pt', text: 'Your first plant', cls: 'h1' },
+      { label: 'Subheading · Fredoka · 32 pt', text: 'We’re with you on WhatsApp', cls: 'h2' },
+      { label: 'Text · ABeeZee · 20 pt', text: 'Tell us how it’s doing and we’ll tell you what to do with each leaf.', cls: 'p' },
+      { label: 'Caption and details · ABeeZee · 14 pt', text: 'Ruzafa · Valencia', cls: 'small' },
     ],
   },
   sistema: [
@@ -216,7 +220,7 @@ const en = {
     { type: 'row', items: [shot('tarjeta', 1800, 1005, 'Kraft business card, with the pattern on the back.'), shot('cartel', 1800, 1005, 'Plant tag stuck in the pot.')] },
     { type: 'row', items: [shot('bolsa-01', 1800, 1344, 'Kraft paper bag with the leaf pattern.'), shot('caja', 1393, 768, 'Shipping box with the plant and its care card.')] },
   ],
-  manualText: 'It covers strategy, logo, colour, typography, graphic system and applications.',
+  manualText: 'It covers strategy, logo, colour, typography, graphic system, design system and applications.',
   verManual: 'View the full guidelines',
   descargar: 'Download PDF',
   paginas: 'pages, in Spanish',

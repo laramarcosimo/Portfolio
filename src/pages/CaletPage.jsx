@@ -113,6 +113,7 @@ export default function CaletPage() {
           <figure className="calet-tile calet-tile--crema calet-tile--avatar"><img src={img('calet/avatar')} alt={c.alt.avatar} /><figcaption>{c.versions[3]} · {c.avatarNote}</figcaption></figure>
         </div>
         <figure className="calet-figure"><img src={img('calet/proteccion')} alt={c.alt.proteccion} width="1400" height="788" loading="lazy" /><figcaption>{c.proteccion}</figcaption></figure>
+        <figure className="calet-figure"><img src={img('calet/monograma')} alt={c.monograma} width="1780" height="770" loading="lazy" /><figcaption>{c.monograma}</figcaption></figure>
       </Section>
 
       {/* 6 · Color */}
@@ -128,6 +129,7 @@ export default function CaletPage() {
           ))}
         </div>
         <p className="calet-note">{c.marron}</p>
+        <figure className="calet-figure"><img src={img('calet/combinaciones')} alt={c.combinaciones} width="1780" height="640" loading="lazy" /><figcaption>{c.combinaciones}</figcaption></figure>
       </Section>
 
       {/* 7 · Tipografía */}
