@@ -6,6 +6,7 @@ const ACCENT = {
   'marca-personal': { bg: '#9690E4', ink: '#10131A' },
   calet: { bg: '#224826', ink: '#FAEFCA' },
   'casa-ricardo': { bg: '#DB251E', ink: '#FFFFFF' },
+  'feria-la-villa': { bg: '#2E3A87', ink: '#FFFFFF' },
   'proyecto-video': { bg: '#192A56', ink: '#FFFFFF' },
 }
 

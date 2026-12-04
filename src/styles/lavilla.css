@@ -1,0 +1,38 @@
+/* Feria de la Enseñanza (La Villa): turquesa y marino del cartel */
+.lv { --tq: #5BC4C6; --nv: #2E3A87; background: #F4FBFB; color: var(--nv); overflow-x: clip; }
+.lv-wrap { box-sizing: border-box; width: 100%; max-width: calc(1120px + 4rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.lv-narrow { max-width: calc(760px + 4rem); }
+.lv-hero { background: var(--tq); padding: clamp(2rem, 5vw, 4rem) 0; }
+.lv-hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 860px) { .lv-hero-grid { grid-template-columns: 1fr minmax(0, 420px); } }
+.lv-back { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; }
+.lv-label { margin-top: 2rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.lv-title { margin-top: 0.5rem; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: #fff; }
+.lv-line { margin-top: 1rem; max-width: 32ch; font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
+.lv-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.lv-tags li { padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--nv); color: #fff; font-size: 0.8125rem; font-weight: 600; }
+.lv-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-top: 2rem; }
+.lv-facts dt { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.75; }
+.lv-facts dd { margin-top: 0.2rem; font-weight: 600; }
+.lv-poster { width: 100%; height: auto; border-radius: 0.5rem; box-shadow: 0 18px 48px rgb(20 40 90 / 0.28); }
+.lv-section { padding-top: clamp(3.5rem, 8vw, 6rem); }
+.lv-h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.lv-text { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.6; }
+.lv-compare { display: grid; gap: 2rem; margin-top: 2rem; }
+@media (min-width: 720px) { .lv-compare { grid-template-columns: 1fr 1fr; } }
+.lv-compare img { width: 100%; height: auto; border-radius: 0.5rem; box-shadow: 0 10px 30px rgb(20 40 90 / 0.15); }
+.lv-compare figcaption { margin-top: 1rem; line-height: 1.55; }
+.lv-compare strong { display: block; margin-bottom: 0.25rem; }
+.lv-colors { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.lv-colors div { display: grid; gap: 0.4rem; justify-items: start; }
+.lv-colors span { width: 5rem; height: 5rem; border-radius: 50%; }
+.lv-colors code { font-size: 0.8125rem; }
+.lv .cs-cta-band { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.lv-process { display: grid; gap: 2.5rem; margin-top: 2rem; align-items: start; }
+@media (min-width: 860px) { .lv-process { grid-template-columns: 1fr minmax(0, 340px); } .lv-sticky { position: sticky; top: 6rem; } }
+.lv-sticky { width: 100%; height: auto; border-radius: 0.5rem; box-shadow: 0 10px 30px rgb(20 40 90 / 0.15); }
+.lv-steps { display: grid; gap: 1.75rem; }
+.lv-steps li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; }
+.lv-num { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--tq); color: #fff; font-weight: 700; }
+.lv-steps h3 { font-size: 1.1875rem; font-weight: 700; }
+.lv-steps p { margin-top: 0.35rem; line-height: 1.6; }

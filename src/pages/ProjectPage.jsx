@@ -10,6 +10,7 @@ import BeforeAfter from '../components/case/BeforeAfter'
 import ProcessStrip from '../components/case/ProcessStrip'
 import ReadingProgress from '../components/case/ReadingProgress'
 import CaletPage from './CaletPage'
+import LaVillaPage from './LaVillaPage'
 import { Link } from 'react-router-dom'
 import { composeProject } from '../data/projectsData'
 import { useContent, useProjectPages } from '../data/useContent'
@@ -22,6 +23,7 @@ const HEADING_WEIGHT = { 'casa-ricardo': 400 }
 /** Calet tiene página propia; el resto comparte la plantilla. */
 export default function ProjectRoute() {
   const { slug } = useParams()
+  if (slug === 'feria-la-villa') return <MotionConfig reducedMotion="user"><LaVillaPage /></MotionConfig>
   return slug === 'calet' ? <MotionConfig reducedMotion="user"><CaletPage /></MotionConfig> : <ProjectPage />
 }
 
