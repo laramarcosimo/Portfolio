@@ -344,6 +344,7 @@
   .folder-stage { order: 2; }
   .folder-tab .font-medium { display: none; }
   .folder > .folder-front .folder-pocket { padding: 0.875rem 0.875rem 0.625rem 1.75rem; border-top-left-radius: 2.5rem; }
+  .folder { overflow: hidden; } /* las portadas no asoman por debajo de la carpeta */
 }
 
 /* Casos de estudio: un solo sistema para las cuatro páginas.
@@ -773,3 +774,12 @@
 /* CMYK de cada color: segunda línea pequeña y suave bajo el HEX */
 .cs-swatch-cmyk { margin-top: 0.125rem; font-size: 0.75rem; letter-spacing: 0.02em; opacity: 0.7; }
 @media (max-width: 640px) { .cs-swatch-cmyk { font-size: 0.625rem; } }
+
+/* Al pasar el ratón por una carpeta cerrada, sus portadas asoman un poco más */
+@media (hover: hover) {
+  .folder .folder-sheet { transition: opacity 0.4s ease-out, transform 0.45s var(--ease-expo); }
+  .folder:not([data-lifted], [data-out]):hover .folder-sheet { transform: translateY(-7cqw); }
+  .folder:not([data-lifted], [data-out]):hover .folder-sheet:nth-of-type(2) { transform: translateY(-9cqw); transition-delay: 0.04s; }
+  .folder:not([data-lifted], [data-out]):hover .folder-sheet:nth-of-type(3) { transition-delay: 0.08s; }
+}
+@media (prefers-reduced-motion: reduce) { .folder .folder-sheet { transform: none !important; } }
