@@ -8,6 +8,7 @@ const ACCENT = {
   'casa-ricardo': { bg: '#DB251E', ink: '#FFFFFF' },
   'feria-la-villa': { bg: '#2E3A87', ink: '#FFFFFF' },
   'proyecto-video': { bg: '#192A56', ink: '#FFFFFF' },
+  'spot-takis': { bg: '#5B2A86', ink: '#F2E600' },
 }
 
 /** Cierre: proyecto anterior (discreto) y siguiente (con el color de su marca), dando la vuelta en los extremos. */

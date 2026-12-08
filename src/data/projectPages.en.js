@@ -11,6 +11,7 @@ import marcaLogoAzul from '../assets/video/marca-logo-azul.mp4'
 import patronAzul from '../assets/marca-personal/patron-azul.png'
 import patronBlanco from '../assets/marca-personal/patron-blanco.png'
 import videoLola from '../assets/video/video-lola.mp4'
+import videoTakis from '../assets/video/spot-takis.mp4'
 
 export { projectFonts }
 
@@ -195,6 +196,18 @@ export const projectPages = {
     typekit: 'https://use.typekit.net/sjx7ptx.css',
   },
 
+  'spot-takis': {
+    labels,
+    title: 'Takis Spot',
+    context: 'Academic project · Advertising Production',
+    intro: {
+      lead: 'A made-up ad for Takis: “To break the ice and end up on fire”.',
+      text: 'We created it for the Advertising Production course in a team of six: together we came up with the idea, wrote the literary and technical scripts and shot it. Each of us then edited our own cut, following the order set in the script. This is mine: I edited it in Premiere, animated the closing packshot in After Effects, and the final voice-over was made with AI.',
+    },
+    video: videoTakis,
+    poster: img('video/takis-portada'),
+    tools: ['premiere', 'after-effects', 'ia'],
+  },
   'proyecto-video': {
     labels,
     title: 'SloMo × Lola Índigo',

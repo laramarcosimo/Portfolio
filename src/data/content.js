@@ -121,6 +121,7 @@ export const projects = [
   { slug: 'calet', number: '02', name: 'Calet', cover: img('calet/portada'), hero: img('calet/fachada'), heroAlt: 'Fachada de la tienda de plantas Calet', concept: 'Identidad de marca para una tienda de plantas.' },
   { slug: 'feria-la-villa', number: '03', name: 'Feria de la Enseñanza', cover: img('la-villa/cartel'), hero: img('la-villa/cartel'), heroAlt: 'Cartel de la Feria de la Enseñanza del Centro Comercial La Villa', concept: 'Cartel para la 7.ª Feria de la Enseñanza del Centro Comercial La Villa.' },
   { slug: 'proyecto-video', number: '04', name: 'SloMo × Lola Índigo', cover: img('video/portada'), hero: img('video/portada'), heroAlt: 'Portada del videoclip SloMo × Lola Índigo', concept: 'Videoclip que une «SloMo» de Chanel con el baile de Lola Índigo.' },
+  { slug: 'spot-takis', number: '05', name: 'Spot Takis', cover: img('video/takis-portada'), hero: img('video/takis-portada'), heroAlt: 'Fotograma del spot de Takis: una mano coge una bolsa de Takis Fuego de la estantería', concept: 'Spot publicitario inventado para Takis, hecho en grupo en Producción Publicitaria.' },
 ]
 
 // Disciplina de cada proyecto (deducida del texto de cada página de proyecto)
@@ -129,11 +130,12 @@ const categories = {
   calet: 'Identidad de marca',
   'feria-la-villa': 'Cartel publicitario',
   'proyecto-video': 'Videoclip',
+  'spot-takis': 'Spot publicitario',
 }
 // Carpetas de proyectos: una por categoría, cada una en un color de marca
 export const projectGroups = [
   { id: 'identidad', label: 'Identidad visual', color: 'navy', slugs: ['marca-personal', 'calet'] },
   { id: 'publicidad', label: 'Publicidad', color: 'lilac', slugs: ['feria-la-villa'] },
-  { id: 'audiovisual', label: 'Audiovisual', color: 'sky', slugs: ['proyecto-video'] },
+  { id: 'audiovisual', label: 'Audiovisual', color: 'sky', slugs: ['proyecto-video', 'spot-takis'] },
 ]
 export const featuredProjects = projects.map((p) => ({ ...p, category: categories[p.slug] }))

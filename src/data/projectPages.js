@@ -10,6 +10,7 @@ import marcaLogoAzul from '../assets/video/marca-logo-azul.mp4'
 import patronAzul from '../assets/marca-personal/patron-azul.png'
 import patronBlanco from '../assets/marca-personal/patron-blanco.png'
 import videoLola from '../assets/video/video-lola.mp4'
+import videoTakis from '../assets/video/spot-takis.mp4'
 
 const alphabet = ['Aa', 'Bb', 'Cc', 'Dd', 'Ee', 'Ff', 'Gg', 'Hh', 'Ii', 'Jj', 'Kk', 'Ll', 'Mm', 'Nn', 'Oo', 'Pp', 'Qq', 'Rr', 'Ss', 'Tt', 'Uu', 'Vv', 'Ww', 'Xx', 'Yy', 'Zz']
 
@@ -26,6 +27,7 @@ export const projectFonts = {
   'marca-personal': { body: Q, heading: S },
   'casa-ricardo': { body: "'depot-new-condensed-web', 'Quicksand', sans-serif", heading: "'ella-roman', 'Quicksand', serif" },
   'proyecto-video': { body: Q, heading: S },
+  'spot-takis': { body: Q, heading: S },
 }
 
 export const projectPages = {
@@ -202,6 +204,18 @@ export const projectPages = {
     typekit: 'https://use.typekit.net/sjx7ptx.css',
   },
 
+  'spot-takis': {
+    labels,
+    title: 'Spot Takis',
+    context: 'Proyecto académico · Producción Publicitaria',
+    intro: {
+      lead: 'Un spot inventado para Takis: «Para romper el hielo y acabar ardiendo».',
+      text: 'Lo creamos en la asignatura de Producción Publicitaria, en un grupo de seis: entre todos pensamos la idea, escribimos los guiones literario y técnico y grabamos. El montaje lo hizo cada uno por su cuenta, siguiendo el orden del guion. Esta es mi versión: la edité en Premiere, animé el cierre con el packshot en After Effects y la voz en off final está hecha con IA.',
+    },
+    video: videoTakis,
+    poster: img('video/takis-portada'),
+    tools: ['premiere', 'after-effects', 'ia'],
+  },
   'proyecto-video': {
     labels,
     title: 'SloMo × Lola Índigo',
