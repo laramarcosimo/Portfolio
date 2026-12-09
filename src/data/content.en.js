@@ -110,21 +110,23 @@ export const projects = [
   { slug: 'marca-personal', number: '01', name: 'Personal Brand', cover: img('marca-personal/brand-board'), hero: img('marca-personal/libretas'), heroAlt: 'Personal brand notebooks in navy, lilac and sky blue', concept: 'A monogram interweaving the initials L, M and S.' },
   { slug: 'calet', number: '02', name: 'Calet', cover: img('calet/portada'), hero: img('calet/fachada'), heroAlt: 'Calet plant shop front', concept: 'Brand identity for a plant shop.' },
   { slug: 'feria-la-villa', number: '03', name: 'Education Fair', cover: img('la-villa/cartel'), hero: img('la-villa/cartel'), heroAlt: 'Poster for the Education Fair at La Villa shopping centre', concept: 'Poster for the 7th Education Fair at La Villa shopping centre.' },
-  { slug: 'proyecto-video', number: '04', name: 'SloMo × Lola Índigo', cover: img('video/portada'), hero: img('video/portada'), heroAlt: 'Cover of the SloMo × Lola Índigo music video', concept: "A music video pairing Chanel's ‘SloMo’ with Lola Índigo's dance." },
-  { slug: 'spot-takis', number: '05', name: 'Takis Spot', cover: img('video/takis-cartel'), hero: img('video/takis-portada'), heroAlt: 'Still from the Takis ad: a hand takes a bag of Takis Fuego from the shelf', concept: 'A made-up TV ad for Takis, shot as a team for Advertising Production.' },
+  { slug: 'eco-de-los-limites', number: '04', name: 'El eco de los límites', cover: img('libro/p01'), hero: img('libro/p01'), heroAlt: 'Cover of the photobook El eco de los límites', concept: 'A photobook about limits, with my own photographs and story.' },
+  { slug: 'proyecto-video', number: '05', name: 'SloMo × Lola Índigo', cover: img('video/portada'), hero: img('video/portada'), heroAlt: 'Cover of the SloMo × Lola Índigo music video', concept: "A music video pairing Chanel's ‘SloMo’ with Lola Índigo's dance." },
+  { slug: 'spot-takis', number: '06', name: 'Takis Spot', cover: img('video/takis-cartel'), hero: img('video/takis-portada'), heroAlt: 'Still from the Takis ad: a hand takes a bag of Takis Fuego from the shelf', concept: 'A made-up TV ad for Takis, shot as a team for Advertising Production.' },
 ]
 
 const categories = {
   'marca-personal': 'Visual identity',
   calet: 'Brand identity',
   'feria-la-villa': 'Advertising poster',
+  'eco-de-los-limites': 'Photobook',
   'proyecto-video': 'Music video',
   'spot-takis': 'TV ad',
 }
 // Project folders: one per category, each in a brand colour
 export const projectGroups = [
   { id: 'identidad', label: 'Visual identity', color: 'navy', slugs: ['marca-personal', 'calet'] },
-  { id: 'publicidad', label: 'Advertising', color: 'lilac', slugs: ['feria-la-villa'] },
+  { id: 'publicidad', label: 'Advertising and editorial', color: 'lilac', slugs: ['feria-la-villa', 'eco-de-los-limites'] },
   { id: 'audiovisual', label: 'Audiovisual', color: 'sky', slugs: ['proyecto-video', 'spot-takis'] },
 ]
 export const featuredProjects = projects.map((p) => ({ ...p, category: categories[p.slug] }))

@@ -1,0 +1,53 @@
+/* El eco de los límites: fondo oscuro como la portada, el libro en el centro */
+.lb { --ink: #F3EEE4; background: #14120F; color: var(--ink); overflow-x: clip; }
+.lb-wrap { box-sizing: border-box; width: 100%; max-width: calc(1120px + 4rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.lb-narrow { max-width: calc(720px + 4rem); }
+.lb-hero { padding: clamp(2rem, 5vw, 4rem) 0 0; }
+.lb-back { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; }
+.lb-label { margin-top: 2rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+.lb-title { margin-top: 0.5rem; font-family: var(--font-headline, serif); font-style: italic; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; font-weight: 600; }
+.lb-line { margin-top: 1rem; font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
+.lb-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.lb-tags li { padding: 0.3rem 0.75rem; border: 1px solid rgb(243 238 228 / 0.4); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
+.lb-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 1.5rem; margin-top: 2rem; }
+.lb-facts dt { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; }
+.lb-facts dd { margin-top: 0.2rem; font-weight: 600; }
+.lb-book { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.lb-kicker { margin-bottom: 1.25rem; text-align: center; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+.lb-section { padding-top: clamp(3.5rem, 8vw, 6rem); }
+.lb-h2 { margin-top: 2.5rem; font-family: var(--font-headline, serif); font-style: italic; font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.1; font-weight: 600; }
+.lb-h2:first-child { margin-top: 0; }
+.lb-text { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.65; opacity: 0.9; }
+.lb .cs-cta-band { margin-top: clamp(3.5rem, 8vw, 6rem); }
+
+/* Libro: dos páginas A5 (proporción 419,5 × 595,3) que giran sobre el lomo */
+.flipbook { --pw: min(40vw, 380px, calc((100svh - 12rem) * 0.7047)); }
+@media (max-width: 639px) { .flipbook { --pw: 44vw; } }
+.flipbook-stage { position: relative; width: calc(var(--pw) * 2); aspect-ratio: 2 * 419.5 / 595.3; aspect-ratio: 839 / 595.3; margin-inline: auto; perspective: 2400px; translate: var(--shift) 0; transition: translate 0.6s cubic-bezier(0.33, 1, 0.68, 1); }
+.flipbook-sheet { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-style: preserve-3d; transform-origin: left center; transition: transform 1.1s cubic-bezier(0.4, 0.05, 0.15, 1), z-index 0s 0.55s; }
+.flipbook-sheet[data-flipped] { transform: rotateY(-180deg); }
+.flipbook-face { position: absolute; inset: 0; background: #fff center / cover no-repeat; backface-visibility: hidden; user-select: none; }
+.flipbook-face--front { border-radius: 0 3px 3px 0; }
+.flipbook-face--back { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
+/* Lomo: una sombra muy suave sobre cada página, y una sola sombra exterior del libro */
+.flipbook-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.flipbook-face--front::after { background: linear-gradient(to right, rgb(0 0 0 / 0.07), transparent 5%); }
+.flipbook-face--back::after { background: linear-gradient(to left, rgb(0 0 0 / 0.07), transparent 5%); }
+.flipbook-sheet[data-visible]:not([data-flipped]) .flipbook-face--front, .flipbook-sheet[data-visible][data-flipped] .flipbook-face--back { box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.flipbook-hit { position: absolute; top: 0; bottom: 0; z-index: 200; width: 50%; cursor: pointer; background: none; border: 0; }
+.flipbook-hit:disabled { cursor: default; }
+.flipbook-hit--prev { left: 0; }
+.flipbook-hit--next { right: 0; }
+.flipbook-hit:focus-visible { outline: 2px solid var(--ink, #fff); outline-offset: 4px; }
+.flipbook-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.flipbook-controls button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid rgb(243 238 228 / 0.4); border-radius: 50%; color: inherit; background: none; cursor: pointer; }
+.flipbook-controls button:disabled { opacity: 0.3; cursor: default; }
+.flipbook-controls span { min-width: 8rem; text-align: center; }
+.flipbook-hint { margin-top: 0.5rem; text-align: center; font-size: 0.8125rem; opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { .flipbook-sheet, .flipbook-stage { transition: none; } }
+
+/* Ver en grande: el libro ocupa toda la pantalla sobre fondo oscuro */
+.flipbook[data-big] { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; background: #0E0C0A; color: #F3EEE4; --pw: min(46vw, calc((100svh - 9rem) * 0.7047)); }
+@media (max-width: 639px) { .flipbook[data-big] { --pw: 47vw; } }
+.flipbook-close { position: absolute; top: 1rem; right: 1rem; z-index: 300; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(243 238 228 / 0.4); border-radius: 50%; color: inherit; background: none; cursor: pointer; }
+.flipbook-big { margin-left: 0.5rem; }

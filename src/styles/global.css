@@ -762,10 +762,10 @@
 .cs-cta-btn--lilac { margin-top: 0; background: #9690e4; color: #fff; }
 .cs-cta-band + nav .cs-pager { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 0; padding-top: 0; }
 .cs-pager { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.25rem); }
-.cs-pager-link { display: flex; flex-direction: column; gap: 0.35rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 0.75rem; background: #fff; box-shadow: inset 0 0 0 1px rgb(25 42 86 / 0.1); transition: transform 0.2s; }
+.cs-pager-link { display: flex; flex-direction: column; gap: 0.2rem; padding: clamp(0.75rem, 1.4vw, 1.1rem) clamp(1rem, 2vw, 1.5rem); border-radius: 0.75rem; background: #fff; color: #10131A; box-shadow: inset 0 0 0 1px rgb(25 42 86 / 0.1); transition: transform 0.2s; }
 .cs-pager-link:hover { transform: translateY(-3px); }
 .cs-pager-link--next { align-items: flex-end; text-align: right; }
-.cs-pager-link .cs-pager-name { font-family: var(--font-headline); font-style: italic; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+.cs-pager-link .cs-pager-name { font-family: var(--font-headline); font-style: italic; font-weight: 600; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
 .cs-pager-link--next .cs-pager-label { color: inherit; opacity: 0.85; }
 @media (max-width: 640px) { .cs-cta-inner { flex-direction: column; align-items: flex-start; } .cs-pager { grid-template-columns: minmax(0, 1fr); } }
 .cs-btn-outline { max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }
