@@ -111,7 +111,7 @@ export const projects = [
   { slug: 'calet', number: '02', name: 'Calet', cover: img('calet/portada'), hero: img('calet/fachada'), heroAlt: 'Calet plant shop front', concept: 'Brand identity for a plant shop.' },
   { slug: 'feria-la-villa', number: '03', name: 'Education Fair', cover: img('la-villa/cartel'), hero: img('la-villa/cartel'), heroAlt: 'Poster for the Education Fair at La Villa shopping centre', concept: 'Poster for the 7th Education Fair at La Villa shopping centre.' },
   { slug: 'proyecto-video', number: '04', name: 'SloMo × Lola Índigo', cover: img('video/portada'), hero: img('video/portada'), heroAlt: 'Cover of the SloMo × Lola Índigo music video', concept: "A music video pairing Chanel's ‘SloMo’ with Lola Índigo's dance." },
-  { slug: 'spot-takis', number: '05', name: 'Takis Spot', cover: img('video/takis-portada'), hero: img('video/takis-portada'), heroAlt: 'Still from the Takis ad: a hand takes a bag of Takis Fuego from the shelf', concept: 'A made-up TV ad for Takis, shot as a team for Advertising Production.' },
+  { slug: 'spot-takis', number: '05', name: 'Takis Spot', cover: img('video/takis-cartel'), hero: img('video/takis-portada'), heroAlt: 'Still from the Takis ad: a hand takes a bag of Takis Fuego from the shelf', concept: 'A made-up TV ad for Takis, shot as a team for Advertising Production.' },
 ]
 
 const categories = {
