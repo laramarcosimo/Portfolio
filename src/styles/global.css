@@ -783,3 +783,6 @@
   .folder:not([data-lifted], [data-out]):hover .folder-sheet:nth-of-type(3) { transition-delay: 0.08s; }
 }
 @media (prefers-reduced-motion: reduce) { .folder .folder-sheet { transform: none !important; } }
+
+/* Spot Takis: fondo morado de la bolsa del spot */
+.cs[data-project="spot-takis"] { --color-page: #4B1E7E; --color-paper: #3F1869; --color-ink: #FFF8E1; --color-surface: #5A2A8E; --color-edge: #6E3FA3; --cs-tint: #3F1869; --color-lilac-ink: #F2E600; background: var(--color-page); color: var(--color-ink); }
