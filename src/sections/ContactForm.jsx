@@ -1,6 +1,6 @@
 import { cloneElement, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react'
 import HCaptcha from '../components/HCaptcha'
 import { useContent } from '../data/useContent'
 import { useUi } from '../i18n/ui'
@@ -9,8 +9,8 @@ import { useTheme } from '../theme/ThemeContext'
 import { DUR, EASE_EXPO } from '../lib/motion'
 import { LIMITS, REASONS, buildPayload, cleanLine, cleanText, cooldownLeft, markSent, send, validate } from '../lib/contactForm'
 
-const EMPTY = { name: '', email: '', reason: '', message: '' }
-const clean = (v) => ({ name: cleanLine(v.name), email: cleanLine(v.email).toLowerCase(), reason: v.reason, message: cleanText(v.message) })
+const EMPTY = { name: '', email: '', reason: '', other: '', message: '' }
+const clean = (v) => ({ name: cleanLine(v.name), email: cleanLine(v.email).toLowerCase(), reason: v.reason, other: v.reason === 'otro' ? cleanLine(v.other) : '', message: cleanText(v.message) })
 
 /** Formulario de contacto bajo las tarjetas: misma tarjeta con esquina doblada, mismos colores de marca. */
 export default function ContactForm() {
@@ -20,7 +20,7 @@ export default function ContactForm() {
   const { site } = useContent()
   const reduce = useReducedMotion()
   const uid = useId()
-  const ids = { name: `${uid}-name`, email: `${uid}-email`, message: `${uid}-message`, reason: `${uid}-reason`, status: `${uid}-status` }
+  const ids = { name: `${uid}-name`, email: `${uid}-email`, message: `${uid}-message`, reason: `${uid}-reason`, other: `${uid}-other`, status: `${uid}-status` }
 
   const [values, setValues] = useState(EMPTY)
   const [touched, setTouched] = useState({})
@@ -53,7 +53,7 @@ export default function ContactForm() {
   const showError = (f) => (submitted || touched[f]) && errors[f]
   const errorText = (f) => {
     const e = t.errores[f][errors[f]]
-    const n = f === 'message' ? { short: LIMITS.message.min, long: LIMITS.message.max, links: LIMITS.links }[errors[f]] : undefined
+    const n = f === 'message' ? { short: LIMITS.message.min, long: LIMITS.message.max, links: LIMITS.links }[errors[f]] : f === 'other' ? { short: LIMITS.other.min, long: LIMITS.other.max }[errors[f]] : undefined
     return typeof e === 'function' ? e(n) : e
   }
 
@@ -134,6 +134,18 @@ export default function ContactForm() {
         <h2 id={`${uid}-title`} className="cform-title">{t.title}</h2>
         <p className="cform-lead">{t.intro}</p>
         <p className="cform-direct">{t.directo} {mail}</p>
+        {site.agenda && (
+          <div className="cform-book">
+            <CalendarDays size={26} strokeWidth={1.75} aria-hidden="true" />
+            <p className="cform-book-title">{t.citaTitulo}</p>
+            <p className="cform-book-text">{t.citaTexto}</p>
+            <a href={site.agenda} target="_blank" rel="noopener noreferrer" className="cform-book-btn">
+              {t.citaBoton}
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only">{t.nuevaPestana}</span>
+            </a>
+          </div>
+        )}
       </motion.div>
 
       <motion.div {...rise(0.08)} className="cform-card">
@@ -158,6 +170,16 @@ export default function ContactForm() {
                   ))}
                 </div>
                 {showError('reason') && <FieldError id={`${ids.reason}-err`}>{errorText('reason')}</FieldError>}
+                {/* «Otro»: aparece un campo corto para escribir el motivo. No roba el foco: con las flechas se recorren las opciones sin saltos */}
+                <AnimatePresence initial={false}>
+                  {values.reason === 'otro' && (
+                    <motion.div key="other" className="cform-other" initial={reduce ? false : { opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }} transition={{ duration: DUR.quick, ease: EASE_EXPO }}>
+                      <Field id={ids.other} label={t.otroMotivo} error={showError('other') && errorText('other')} counter={`${values.other.length}/${LIMITS.other.max}`}>
+                        <input id={ids.other} name="other" type="text" autoComplete="off" maxLength={LIMITS.other.max} placeholder={t.otroPlaceholder} value={values.other} onChange={set('other')} onBlur={blur('other')} required />
+                      </Field>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </fieldset>
 
               <div className="cform-row">

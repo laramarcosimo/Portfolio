@@ -11,6 +11,7 @@ export const HCAPTCHA_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'
 
 export const LIMITS = {
   name: { min: 2, max: 80 },
+  other: { min: 3, max: 60 }, // motivo escrito a mano cuando se elige «Otro»
   email: { max: 254 },
   message: { min: 20, max: 2000 },
   links: 3, // más enlaces que esto en un mensaje = casi siempre spam
@@ -48,9 +49,14 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i
 const URL_RE = /\b(?:https?:\/\/|www\.)\S+/gi
 
 /** Devuelve { campo: códigoDeError } con los campos que fallan. Los textos de error viven en ui.js. */
-export function validate({ name, email, reason, message }) {
+export function validate({ name, email, reason, other, message }) {
   const errors = {}
   if (!REASONS.some((r) => r.key === reason)) errors.reason = 'required' // primero, como en pantalla
+  else if (reason === 'otro') {
+    if (!other) errors.other = 'required'
+    else if (other.length < LIMITS.other.min) errors.other = 'short'
+    else if (other.length > LIMITS.other.max) errors.other = 'long'
+  }
 
   if (!name) errors.name = 'required'
   else if (name.length < LIMITS.name.min) errors.name = 'short'
@@ -69,18 +75,19 @@ export function validate({ name, email, reason, message }) {
 }
 
 /** Solo viajan estos campos, con nombres pensados para leerse en el correo. Nada del DOM se reenvía a ciegas. */
-export function buildPayload({ name, email, reason, message, captcha, lang }) {
+export function buildPayload({ name, email, reason, other, message, captcha, lang }) {
   const r = REASONS.find((x) => x.key === reason)
+  const motivo = reason === 'otro' ? `Otro: ${other}` : r.mail
   return {
     access_key: WEB3FORMS_KEY,
-    subject: `Nuevo contacto portfolio: ${r.mail} — ${name}`,
+    subject: `Nuevo contacto portfolio: ${motivo} — ${name}`,
     from_name: 'Portfolio · Lara Marco Simó',
     replyto: email, // «Responder» en el correo va directo a quien escribió
     botcheck: false,
     'h-captcha-response': captcha,
     Nombre: name,
     Correo: email,
-    Motivo: r.mail,
+    Motivo: motivo,
     Mensaje: message,
     'Idioma de la web': lang === 'en' ? 'Inglés' : 'Español',
   }
