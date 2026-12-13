@@ -22,6 +22,7 @@ function ContactThreads({ stageRef, titleRef, cardRefs, tones }) {
     const stage = stageRef.current
     const measure = () => {
       if (!window.matchMedia('(min-width: 1024px)').matches) return setBox(null)
+      if (!stage || !titleRef.current) return // la página ya se ha desmontado
       const s = stage.getBoundingClientRect()
       const t = titleRef.current.getBoundingClientRect()
       const cards = cardRefs.current.map((c) => c?.getBoundingClientRect())
