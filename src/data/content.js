@@ -18,6 +18,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/lara-marco-simó-7317372aa',
   instagram: 'https://www.instagram.com/laramarcosimo_?igsh=NXdwN2g5ZWd6b2pq&utm_source=qr',
   instagramHandle: '@laramarcosimo_',
+  agenda: 'https://calendar.app.google/LwDuv9Uo52i5kP4d7', // reserva de citas de Google Calendar
   copyright: '© 2026 Lara Marco Simó. Todos los derechos reservados.',
   creditos: 'Diseño y dirección creativa: Lara Marco Simó · Desarrollada con IA',
 }

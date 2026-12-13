@@ -1,6 +1,6 @@
 import { cloneElement, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react'
 import HCaptcha from '../components/HCaptcha'
 import { useContent } from '../data/useContent'
 import { useUi } from '../i18n/ui'
@@ -134,6 +134,18 @@ export default function ContactForm() {
         <h2 id={`${uid}-title`} className="cform-title">{t.title}</h2>
         <p className="cform-lead">{t.intro}</p>
         <p className="cform-direct">{t.directo} {mail}</p>
+        {site.agenda && (
+          <div className="cform-book">
+            <CalendarDays size={26} strokeWidth={1.75} aria-hidden="true" />
+            <p className="cform-book-title">{t.citaTitulo}</p>
+            <p className="cform-book-text">{t.citaTexto}</p>
+            <a href={site.agenda} target="_blank" rel="noopener noreferrer" className="cform-book-btn">
+              {t.citaBoton}
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only">{t.nuevaPestana}</span>
+            </a>
+          </div>
+        )}
       </motion.div>
 
       <motion.div {...rise(0.08)} className="cform-card">
