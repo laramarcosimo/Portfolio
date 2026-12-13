@@ -55,7 +55,7 @@ export default function LibroPage() {
             <h2 className="cs-cta-title">{t.cierreTitulo}</h2>
             <p className="cs-cta-text">{t.cierreTexto}</p>
           </div>
-          <Link to="/contacto" className="cs-cta-btn cs-cta-btn--lilac">{t.cierreBoton} →</Link>
+          <Link to="/contacto#formulario" className="cs-cta-btn cs-cta-btn--lilac">{t.cierreBoton} →</Link>
         </div>
       </section>
       <ProjectNavigation slug="eco-de-los-limites" projects={projects} t={t} />

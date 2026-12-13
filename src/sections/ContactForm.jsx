@@ -128,7 +128,7 @@ export default function ContactForm() {
   const statusMsg = status.kind !== 'error' ? null : status.summary ? (badCount ? t.revisa(badCount) : null) : status.msg
 
   return (
-    <section className="cform-stage" aria-labelledby={`${uid}-title`}>
+    <section id="formulario" className="cform-stage" aria-labelledby={`${uid}-title`}>
       <motion.div {...rise(0)} className="cform-intro">
         <p className="cform-eyebrow">{t.eyebrow}</p>
         <h2 id={`${uid}-title`} className="cform-title">{t.title}</h2>
@@ -209,7 +209,7 @@ export default function ContactForm() {
               </div>
 
               <div id={ids.status} role="status" aria-live="polite" className="cform-status-wrap">
-                {captchaDown && <p className="cform-status">{t.captchaFallo} {mail}.</p>}
+                {captchaDown && <p className="cform-status"><span>{t.captchaFallo} {mail}.</span></p>}
                 {statusMsg && (
                   <p ref={statusRef} tabIndex={-1} className="cform-status cform-status--error">
                     <CircleAlert size={18} aria-hidden="true" />
