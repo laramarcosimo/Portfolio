@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useContactRoutes } from '../components/useContactRoutes'
 import { useUi } from '../i18n/ui'
+import { useTheme } from '../theme/ThemeContext'
 import { DUR, EASE_EXPO } from '../lib/motion'
 
 const TONES = { mail: 'ivory', wa: 'sky', li: 'lilac', ig: 'navy' }
 const THREAD = { ivory: '#5d74b5', sky: '#96c9ff', lilac: '#9690e4', navy: '#192a56' } // la tarjeta blanca lleva un azul medio para que su hilo se vea
+// En oscuro el hilo marino desaparece sobre la página marina: va en un azul claro de la familia
+const THREAD_DARK = { ...THREAD, navy: '#8ea3e0' }
 const GAP = 12 // px entre hilos al nacer
 
 /** S de un solo trazo, vertical al salir y al llegar, igual que en Proyectos. */
@@ -17,6 +20,8 @@ const flowing = (sx, sy, ex, ey) => {
 /** Hilos desde el título hasta cada tarjeta. Solo con las tarjetas en fila (escritorio). */
 function ContactThreads({ stageRef, titleRef, cardRefs, tones }) {
   const reduce = useReducedMotion()
+  const { resolved } = useTheme()
+  const colors = resolved === 'dark' ? THREAD_DARK : THREAD
   const [box, setBox] = useState(null)
   useEffect(() => {
     const stage = stageRef.current
@@ -50,7 +55,7 @@ function ContactThreads({ stageRef, titleRef, cardRefs, tones }) {
           key={tones[i]}
           d={d}
           fill="none"
-          stroke={THREAD[tones[i]]}
+          stroke={colors[tones[i]]}
           strokeWidth={1.75}
           strokeLinecap="round"
           initial={reduce ? false : { pathLength: 0 }}
