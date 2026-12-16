@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { animate } from 'framer-motion'
 import { img } from '../data/content'
+import { useTheme } from '../theme/ThemeContext'
 
 let played = false
 const LANDING_PATH = window.location.pathname // solo cuenta la página por la que se entra a la web
@@ -71,6 +72,7 @@ export default function ThreadsIntro({ trace, rootRef, colors, onDone }) {
   const maskRefs = useRef([])
   const threadRefs = useRef([])
   const stackRef = useRef(null)
+  const dark = useTheme().resolved === 'dark'
 
   useEffect(() => {
     let alive = true
@@ -169,7 +171,11 @@ export default function ThreadsIntro({ trace, rootRef, colors, onDone }) {
         <>
           <div ref={stackRef} />
           <svg width={scene.w} height={scene.h} className="absolute inset-0">
-            <g ref={logoRef} transform={`translate(${scene.logo.x} ${scene.logo.y}) scale(${scene.logo.size / LOGO_W} ${scene.logo.size / LOGO_H})`}>
+            {/* En oscuro el monograma va en blanco. Filtro SVG y no CSS: Safari ignora `filter` de CSS dentro de un SVG */}
+            <filter id="threads-intro-white" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
+            </filter>
+            <g ref={logoRef} filter={dark ? 'url(#threads-intro-white)' : undefined} transform={`translate(${scene.logo.x} ${scene.logo.y}) scale(${scene.logo.size / LOGO_W} ${scene.logo.size / LOGO_H})`}>
               {STROKE_PATHS.map((d, i) => (
                 <g key={d}>
                   <mask id={`threads-intro-ink-${i}`} maskUnits="userSpaceOnUse" x="-60" y="-60" width={LOGO_W + 120} height={LOGO_H + 120}>
